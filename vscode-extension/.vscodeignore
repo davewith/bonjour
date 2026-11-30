@@ -1,0 +1,7 @@
+# Packaging exclusions: the VSIX ships only the compiled extension.
+tests/**
+scripts/**
+src/**
+tsconfig.json
+**/*.map
+*.vsix

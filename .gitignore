@@ -11,6 +11,7 @@ data/
 
 # Build output
 dist/
+vscode-extension/out/
 
 # Environment / local config
 .env

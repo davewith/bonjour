@@ -1,0 +1,101 @@
+{
+  "name": "french-lessons",
+  "displayName": "French Lessons",
+  "description": "Hourly French lesson reminders inside VS Code, driven by the local French learning engine",
+  "version": "0.0.1",
+  "publisher": "local",
+  "license": "UNLICENSED",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "vscode": "^1.102.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "french.openLesson",
+        "title": "Open Lesson",
+        "category": "French"
+      },
+      {
+        "command": "french.reminders.togglePause",
+        "title": "Toggle Reminder Pause",
+        "category": "French"
+      }
+    ],
+    "configuration": {
+      "title": "French Lessons",
+      "properties": {
+        "french.projectPath": {
+          "type": "string",
+          "default": "",
+          "description": "Path to the French learning project (the folder containing package.json and pnpm). Defaults to the first workspace folder."
+        },
+        "french.serverPort": {
+          "type": "number",
+          "default": 7373,
+          "description": "Port to check for an already-running French server. The server is only reused after its identity (process working directory and FRENCH_DB) is verified as matching the expected project and database; otherwise an isolated instance is started."
+        },
+        "french.reminders.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show hourly French lesson reminders."
+        },
+        "french.reminders.intervalMinutes": {
+          "type": "number",
+          "default": 60,
+          "minimum": 5,
+          "maximum": 360,
+          "description": "Minutes between reminder slots inside working hours."
+        },
+        "french.reminders.startHour": {
+          "type": "number",
+          "default": 9,
+          "minimum": 0,
+          "maximum": 23,
+          "description": "Start of working hours (local time, inclusive)."
+        },
+        "french.reminders.endHour": {
+          "type": "number",
+          "default": 18,
+          "minimum": 1,
+          "maximum": 24,
+          "description": "End of working hours (local time, exclusive)."
+        },
+        "french.reminders.snoozeMinutes": {
+          "type": "number",
+          "default": 60,
+          "minimum": 1,
+          "maximum": 1440,
+          "description": "How long 'Snooze' postpones the next reminder."
+        },
+        "french.reminders.goalAware": {
+          "type": "boolean",
+          "default": true,
+          "description": "Once today's learning goal is complete, suppress further reminders for the day."
+        },
+        "french.reminders.dailyAttemptTarget": {
+          "type": "number",
+          "default": 0,
+          "minimum": 0,
+          "description": "Attempts today that also count as completing the goal (0 = only completed sessions count)."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p tsconfig.json",
+    "watch": "tsc -w -p tsconfig.json",
+    "test": "node scripts/integration.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "@types/vscode": "^1.102.0",
+    "@vscode/vsce": "^4.1.1"
+  }
+}

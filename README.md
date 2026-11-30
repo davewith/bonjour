@@ -110,6 +110,7 @@ Business logic never lives in agent prompts; agents never touch SQL or
 | [docs/MANUAL_TTS_TEST.md](docs/MANUAL_TTS_TEST.md) | Manual real-audio test procedure |
 | [docs/MANUAL_UI_TEST.md](docs/MANUAL_UI_TEST.md) | Manual web-UI test checklist |
 | [docs/ACCEPTANCE.md](docs/ACCEPTANCE.md) | End-to-end first-lesson acceptance test |
+| [docs/EXTENSION.md](docs/EXTENSION.md) | VS Code extension: install, settings, reminders, server lifecycle |
 | [curriculum/methodology/](curriculum/methodology/) | Teaching principles, session structure, CEFR roadmap |
 
 ## Local model for OpenCode
